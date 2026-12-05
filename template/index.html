@@ -1,0 +1,112 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Animated Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated 3D background -->
+  <div class="bg" aria-hidden="true">
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+    <span class="orb o4"></span>
+    <span class="orb o5"></span>
+    <div class="grid-floor"></div>
+  </div>
+
+  <main class="scene">
+    <!-- Mouse-driven 3D tilt -->
+    <div class="tilt" id="tilt">
+      <!-- Front/back flip -->
+      <div class="card" id="card">
+
+        <!-- FRONT: Login -->
+        <section class="face front">
+          <h1 class="title">Sign In</h1>
+          <p class="subtitle">Enter your details to continue</p>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <input type="text" id="username" placeholder=" " autocomplete="username" />
+              <label for="username">Username</label>
+              <span class="line"></span>
+              <small class="error"></small>
+            </div>
+
+            <div class="field">
+              <input type="email" id="email" placeholder=" " autocomplete="email" />
+              <label for="email">Email</label>
+              <span class="line"></span>
+              <small class="error"></small>
+            </div>
+
+            <div class="field">
+              <input type="password" id="password" placeholder=" " autocomplete="current-password" />
+              <label for="password">Password</label>
+              <button type="button" class="toggle" id="togglePwd" aria-label="Show password">Show</button>
+              <span class="line"></span>
+              <small class="error"></small>
+            </div>
+
+            <div class="row">
+              <label class="remember">
+                <input type="checkbox" /> Remember me
+              </label>
+              <button type="button" class="link" id="openForgot">Forgot password?</button>
+            </div>
+
+            <button type="submit" class="submit-btn" id="loginBtn">
+              <span class="btn-text">Sign In</span>
+              <span class="spinner"></span>
+              <span class="shine"></span>
+            </button>
+          </form>
+
+          <div class="success" id="loginSuccess" hidden>
+            <div class="check">✓</div>
+            <h2>Welcome, <span id="welcomeName"></span>!</h2>
+            <p>You are signed in.</p>
+            <button type="button" class="link" id="signOut">Sign out</button>
+          </div>
+        </section>
+
+        <!-- BACK: Forgot password -->
+        <section class="face back">
+          <h1 class="title">Reset Password</h1>
+          <p class="subtitle">Enter your email and we'll send you a reset link</p>
+
+          <form id="forgotForm" novalidate>
+            <div class="field">
+              <input type="email" id="resetEmail" placeholder=" " autocomplete="email" />
+              <label for="resetEmail">Email</label>
+              <span class="line"></span>
+              <small class="error"></small>
+            </div>
+
+            <button type="submit" class="submit-btn" id="resetBtn">
+              <span class="btn-text">Send Reset Link</span>
+              <span class="spinner"></span>
+              <span class="shine"></span>
+            </button>
+          </form>
+
+          <div class="success" id="resetSent" hidden>
+            <div class="check">✓</div>
+            <p>We sent a reset link to <strong id="sentTo"></strong></p>
+          </div>
+
+          <button type="button" class="link back-link" id="backToLogin">← Back to sign in</button>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
